@@ -1,0 +1,40 @@
+
+{% extends "paneles/base_panel.html" %}
+
+{% block titulo %}Panel de alumnos | Localizador ITSP{% endblock %}
+
+{% block encabezado %}Panel de alumnos{% endblock %}
+
+
+{% block menu %}
+
+<a href="{{ url_for('panel_alumnos') }}" class="enlace-menu activo">
+    Inicio
+</a>
+
+<a href="{{ url_for('buscar_personal') }}" class="enlace-menu">
+    Buscar personal
+</a>
+
+<a href="{{ url_for('mapa_personal') }}" class="enlace-menu">
+    Ubicación del personal
+</a>
+
+<a href="{{ url_for('perfil') }}" class="enlace-menu">
+    Mi perfil
+</a>
+
+{% endblock %}
+
+
+{% block contenido %}
+
+<section class="bienvenida-panel">
+    <h2>Bienvenido al sistema</h2>
+    <p>
+        Consulta la información y ubicación del personal
+        docente y administrativo del instituto.
+    </p>
+</section>
+
+{% endblock %}

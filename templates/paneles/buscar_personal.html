@@ -1,0 +1,95 @@
+
+{% extends "paneles/base_panel.html" %}
+
+{% block titulo %}Buscar personal | Localizador ITSP{% endblock %}
+
+{% block encabezado %}Buscar personal{% endblock %}
+
+
+{% block menu %}
+
+<a href="{{ url_for('panel_alumnos') }}" class="enlace-menu">
+    Inicio
+</a>
+
+<a href="{{ url_for('buscar_personal') }}" class="enlace-menu activo">
+    Buscar personal
+</a>
+
+<a href="{{ url_for('mapa_personal') }}" class="enlace-menu">
+    Ubicación del personal
+</a>
+
+<a href="{{ url_for('perfil') }}" class="enlace-menu">
+    Mi perfil
+</a>
+
+{% endblock %}
+
+
+{% block contenido %}
+
+<section class="busqueda-personal">
+    <h2>Buscar personal</h2>
+
+    <p>
+        Escribe el nombre del docente o personal administrativo
+        que deseas localizar.
+    </p>
+
+    
+<form id="formulario-busqueda">
+    <input
+        type="text"
+        id="nombre-personal"
+        placeholder="Escribe el nombre del personal..."
+        required
+    >
+
+    <button type="submit" class="btn-login">
+        Buscar
+    </button>
+
+    <button type="button" id="btn-limpiar" class="btn-login">
+        Limpiar
+    </button>
+</form>
+
+</section>
+
+<section class="resultados-personal">
+    <h2>Resultados de búsqueda</h2>
+
+    <div id="lista-resultados">
+        <p>
+            Realiza una búsqueda para consultar la información
+            y ubicación del personal.
+        </p>
+    </div>
+</section>
+
+<section id="contenedor-mapa-busqueda" class="mapa-busqueda" hidden>
+
+    <div class="encabezado-mapa">
+        <h2>Ubicación del personal</h2>
+        <p>Mapa de ubicación de la persona seleccionada.</p>
+    </div>
+
+    <div id="informacion-ubicacion" class="info-croquis">
+        Aquí se mostrará la ubicación de la persona encontrada.
+    </div>
+
+    <div id="mapa-persona" class="contenedor-svg">
+        <!-- Aquí se integrará el nuevo mapa del plantel. -->
+    </div>
+
+    <p class="nota-mapa">
+        La ubicación se mostrará de acuerdo con el espacio
+        registrado para la persona.
+    </p>
+
+</section>
+
+<script src="{{ url_for('static', filename='js/busqueda_personal.js') }}"></script>
+
+{% endblock %}

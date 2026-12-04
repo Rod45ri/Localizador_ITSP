@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso del personal | Localizador ITSP</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+
+    <main class="login-container">
+
+        <section class="login-institucional">
+            <img
+                src="{{ url_for('static', filename='img/logo_itsp.png') }}"
+                alt="Logotipo del ITSP"
+                class="logo-institucional"
+            >
+
+            <div>
+                <h1>ITSP</h1>
+                <p>Sistema de Localización de Personal Administrativo</p>
+            </div>
+
+            <p>Instituto Tecnológico Superior de Pánuco</p>
+        </section>
+
+        <section class="login-formulario">
+            <div class="login-contenido">
+
+                <div class="login-icono"></div>
+
+                <h2>Acceso al personal</h2>
+
+                <p class="login-descripcion">
+                    Ingresa tus credenciales para acceder al sistema.
+                    Disponible para docentes, personal administrativo
+                    y administradores.
+                </p>
+
+                <form id="formulario-login-personal" method="POST" action="{{ url_for('usuarios.acceso_web') }}"></form>
+                    <div class="campo-login">
+                        <input
+                            type="text"
+                            name="usuario"
+                            placeholder="Usuario"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo-login">
+                        <input
+                            type="password"
+                            name="contrasena"
+                            placeholder="Contraseña"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="btn-login">
+                        Iniciar sesión
+                    </button>
+
+                </form>
+
+                <div class="login-footer">
+                    <p>Localizador ITSP © 2026</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
+

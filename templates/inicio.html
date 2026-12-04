@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Localizador ITSP</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body class="pagina-inicio">
+
+   <header class="encabezado-inicio">
+
+    <div class="identidad-inicio">
+        <img src="{{ url_for('static', filename='img/logo_itsp.png') }}"
+             alt="Logo ITSP">
+
+        <div>
+            <h2>LOCALIZADOR ITSP</h2>
+            <p>Instituto Tecnológico Superior de Pánuco</p>
+        </div>
+    </div>
+
+    <button class="boton-menu-movil" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="menu-inicio">
+        <span aria-hidden="true">☰</span>
+    </button>
+
+    <nav class="menu-inicio" id="menu-inicio">
+        <a href="{{ url_for('inicio') }}">Inicio</a>
+        <a href="{{ url_for('login_alumnos') }}">Alumnos</a>
+        <a href="{{ url_for('login_personal') }}">Personal</a>
+    </nav>
+
+</header>
+
+<div class="fondo-menu-movil" data-cerrar-menu aria-hidden="true"></div>
+
+    <main class="contenido-inicio">
+
+        <section class="presentacion-inicio">
+
+            <span class="etiqueta-inicio">
+                SISTEMA INSTITUCIONAL
+            </span>
+
+            <h1>LOCALIZADOR ITSP</h1>
+
+            <h2>
+                Localización de personal administrativo y docente
+            </h2>
+
+            <p>
+                Consulta y encuentra la ubicación del personal
+                dentro de las instalaciones del Instituto
+                Tecnológico Superior de Pánuco.
+            </p>
+
+        </section>
+
+        <section class="accesos-inicio">
+
+    <a href="{{ url_for('login_alumnos') }}" class="tarjeta-inicio">
+        <div class="texto-tarjeta-inicio">
+            <h3>Acceso para alumnos y prefectos</h3>
+            <p>Consulta la ubicación del personal del instituto.</p>
+        </div>
+        <span class="flecha-inicio">→</span>
+    </a>
+
+    <a href="{{ url_for('login_personal') }}" class="tarjeta-inicio">
+        <div class="texto-tarjeta-inicio">
+            <h3>Acceso para personal</h3>
+            <p>Acceso para docentes y personal administrativo.</p>
+        </div>
+        <span class="flecha-inicio">→</span>
+    </a>
+
+</section>
+    </main>
+
+    <footer class="pie-inicio">
+        <p>Localizador ITSP © 2026</p>
+        <p>Instituto Tecnológico Superior de Pánuco</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/menu_responsive.js') }}"></script>
+
+</body>
+</html>

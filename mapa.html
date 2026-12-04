@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa del ITS de Pánuco</title>
+<style>
+:root{--grass:#dcebd2;--road:#cfd2cc;--tx:#1f2a24;--acc:#0b6b4f;
+--c-aula:#bcd4f0;--c-lab:#f3d2a2;--c-adm:#e9b9c4;--c-serv:#d9c9ee;--c-dep:#bfe3c0;--c-park:#e3e3df}
+html,body{margin:0;background:transparent}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+svg{width:100%;height:auto;display:block}
+.bg{fill:var(--grass)}.way{stroke:var(--road);stroke-width:14;fill:none;stroke-linecap:round}
+.street{fill:var(--road)}.lbl{fill:#5d6b63;text-anchor:middle}
+.b{cursor:pointer;outline:none}
+.b rect{fill:var(--f);stroke:var(--tx);stroke-opacity:.45;stroke-width:1.2;transition:.15s}
+.b:hover rect,.b:focus rect{stroke-opacity:1;stroke-width:2.4}
+.b.sel rect{stroke:var(--acc);stroke-opacity:1;stroke-width:3.2}
+.b text{font-size:11.5px;fill:var(--tx);pointer-events:none;text-anchor:middle}
+</style>
+</head>
+<body>
+<svg id="svg" viewBox="0 0 900 600" role="img" aria-label="Mapa del Instituto Tecnológico Superior de Pánuco"></svg>
+<script>
+var CATS={aula:["Aulas","--c-aula"],lab:["Laboratorios y talleres","--c-lab"],adm:["Administración","--c-adm"],serv:["Servicios","--c-serv"],dep:["Deportes y áreas verdes","--c-dep"],park:["Estacionamiento","--c-park"]};
+var P=[
+ {id:"entrada",n:"Entrada",s:"Entrada",c:"serv",x:404,y:7,w:83,h:26,d:"Acceso principal al campus."},
+ {id:"e1",n:"Edificio 1 (Principal)",s:"Edificio 1 (Principal)",c:"adm",x:309,y:89,w:177,h:80,d:"Edificio principal, junto a la entrada."},
+ {id:"est",n:"Estacionamiento",s:"Estacionamiento",c:"park",x:516,y:47,w:252,h:155,d:"Estacionamiento para alumnos y personal."},
+ {id:"gim",n:"Gimnasio",s:"Gimnasio",c:"dep",x:771,y:108,w:108,h:108,d:"Gimnasio techado del campus."},
+ {id:"basq",n:"Cancha de básquetbol",s:"Cancha de básquetbol",c:"dep",x:325,y:195,w:161,h:52,d:"Cancha de básquetbol, debajo del Edificio 1."},
+ {id:"cafe",n:"Cafetería",s:"Cafetería",c:"serv",x:285,y:405,w:84,h:42,d:"Cafetería y área de descanso."},
+ {id:"ofi",n:"Oficinas",s:"Oficinas",c:"adm",x:545,y:226,w:31,h:67,d:"Oficinas administrativas."},
+ {id:"e2",n:"Edificio 2 (B)",s:"Edificio 2 (B)",c:"aula",x:316,y:319,w:132,h:79,d:"Aulas del edificio B."},
+ {id:"e4",n:"Edificio 4 (C)",s:"Edificio 4 (C)",c:"aula",x:466,y:319,w:117,h:79,d:"Aulas del edificio C."},
+ {id:"e3",n:"Edificio 3",s:"Edificio 3",c:"aula",x:600,y:218,w:114,h:79,d:"Aulas del edificio 3."},
+ {id:"alim",n:"Taller de Industrias Alimentarias",s:"Alimentarias",c:"lab",x:790,y:313,w:90,h:50,d:"Taller de prácticas de Industrias Alimentarias."},
+ {id:"biblio",n:"Biblioteca",s:"Biblioteca",c:"serv",x:680,y:313,w:104,h:53,d:"Consulta y estudio."},
+ {id:"av",n:"Audio Visual",s:"Audio Visual",c:"serv",x:598,y:319,w:66,h:37,d:"Sala de audiovisual."},
+ {id:"extra",n:"Extra Escolares",s:"Extra",c:"serv",x:598,y:361,w:66,h:37,d:"Actividades extraescolares."},
+ {id:"tii",n:"Taller de Ingeniería Industrial",s:"Taller Ing. Industrial",c:"lab",x:659,y:463,w:215,h:73,d:"Taller y laboratorio de Ingeniería Industrial."},
+ {id:"fut",n:"Campo de fútbol",s:"Campo de fútbol",c:"dep",x:41,y:79,w:211,h:358,d:"Campo de fútbol con pasto."},
+ {id:"cancha",n:"Cancha deportiva",s:"Cancha deportiva",c:"dep",x:41,y:450,w:199,h:86,d:"Cancha de usos múltiples."},
+ {id:"jardin",n:"Jardín central",s:"Jardín",c:"dep",x:299,y:455,w:234,h:126,d:"Área verde y de descanso."}
+];
+var NS="http://www.w3.org/2000/svg",svg=document.getElementById("svg"),sel=null;
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+el("rect",{class:"bg",x:0,y:0,width:900,height:600,rx:10});
+el("path",{class:"way",d:"M275 60V585M275 310H880M672 300V460"});
+el("rect",{class:"street",x:0,y:0,width:900,height:6});
+var gs=[];
+P.forEach(function(p){
+ var g=el("g",{class:"b",tabindex:0,role:"button","aria-label":p.n});
+ g.style.setProperty("--f","var("+CATS[p.c][1]+")");
+ el("title",{},g).textContent=p.n+" - "+p.d;
+ el("rect",{x:p.x,y:p.y,width:p.w,height:p.h,rx:6},g);
+ var t=el("text",{x:p.x+p.w/2,y:p.y+p.h/2+4},g);t.textContent=p.s;
+ if(p.h>p.w*1.8)t.setAttribute("transform","rotate(-90 "+(p.x+p.w/2)+" "+(p.y+p.h/2)+")");
+ function go(){gs.forEach(function(x){x.classList.remove("sel")});g.classList.add("sel")}
+ g.addEventListener("click",go);
+ g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});
+ gs.push(g);
+});
+el("text",{class:"lbl",x:860,y:30,"font-size":16},svg).textContent="N ↑";
+</script>
+</body>
+</html>

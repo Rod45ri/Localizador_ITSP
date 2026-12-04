@@ -1,0 +1,258 @@
+
+{% extends "paneles/base_panel.html" %}
+{% block titulo %}Mapa institucional | Localizador ITSP{% endblock %}
+{% block encabezado %}Ubicación del personal{% endblock %}
+{% block menu %}
+<a href="{{ url_for('panel_alumnos') }}" class="enlace-menu">Inicio</a>
+<a href="{{ url_for('buscar_personal') }}" class="enlace-menu">Buscar personal</a>
+<a href="{{ url_for('mapa_personal') }}" class="enlace-menu activo">Ubicación del personal</a>
+<a href="{{ url_for('perfil') }}" class="enlace-menu">Mi perfil</a>
+{% endblock %}
+{% block contenido %}
+<style>
+.plano-app{--navy:#14284b;--tx:#1d2b3a;--mut:#6b7788;--bd:#dde2ea;--bg:#f4f6fa;width:100%;overflow:hidden;background:#fff;border:1px solid var(--bd);border-radius:16px;box-shadow:0 4px 18px rgba(20,40,75,.08)}
+.plano-top{background:var(--navy);color:#fff;padding:15px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.plano-top h2{margin:0;color:#fff;font-size:1.08rem}.plano-top p{margin:3px 0 0;color:#dbe5f5;font-size:.8rem}
+.plano-top input{border:1px solid #ffffff40;border-radius:9px;padding:9px 12px;font:inherit;min-width:190px;background:#ffffff20;color:#fff;outline:none}.plano-top input::placeholder{color:#ffffffad}
+.plano-tabs{display:flex;gap:7px;padding:12px 18px 0;flex-wrap:wrap}.plano-tabs button{font:inherit;font-size:.86rem;border:1px solid var(--bd);background:var(--bg);border-radius:9px;padding:8px 14px;cursor:pointer;color:var(--mut)}.plano-tabs button b{display:block;color:var(--tx)}.plano-tabs button[aria-pressed=true]{background:#fff;border-color:var(--navy);box-shadow:inset 0 -3px var(--navy)}
+.plano-body{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px;padding:12px 18px 16px}.plano-map{min-width:0;background:var(--bg);border-radius:12px;padding:8px}.plano-map svg{width:100%;height:auto;display:block}
+.plano-card{border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}.plano-card h3{margin:0 0 7px;color:var(--tx);font-size:1.05rem}.plano-card p{margin:6px 0 0;font-size:.86rem;color:var(--mut);line-height:1.4}
+.plano-tag{display:inline-block;font-size:.72rem;padding:3px 9px;border-radius:99px;font-weight:600}.plano-legend{display:flex;flex-direction:column;gap:5px}
+.plano-chip{font:inherit;font-size:.8rem;display:flex;align-items:center;gap:8px;border:1px solid transparent;background:none;border-radius:8px;padding:6px 7px;cursor:pointer;text-align:left;color:var(--tx)}.plano-chip:hover,.plano-chip[aria-pressed=true]{background:var(--bg);border-color:var(--navy)}.plano-chip i{width:14px;height:14px;border-radius:4px;border:1.5px solid;flex:none}
+.plano-room{cursor:pointer;outline:none}.plano-room rect.room-shape{fill:var(--f);stroke:var(--s);stroke-width:1.8;transition:.15s}.plano-room:hover rect.room-shape,.plano-room:focus rect.room-shape{filter:brightness(.95);stroke-width:3}.plano-room.selected rect.room-shape{stroke:var(--navy);stroke-width:4;filter:drop-shadow(0 3px 5px #14284b55)}.plano-room.dimmed{opacity:.22}.plano-room text{fill:var(--tx);text-anchor:middle;pointer-events:none;font-weight:550}.plano-corridor{fill:#a4abb8;font-size:12px;letter-spacing:7px;text-anchor:middle;font-weight:600}
+.plano-intro{margin-bottom:18px}.plano-intro h2{color:#15345f;margin-bottom:7px}.plano-intro p{color:#64748b;line-height:1.5}
+.plano-personal{margin-top:22px;padding:22px;background:#fff;border:1px solid #dce4ee;border-radius:14px}.plano-personal h2{display:none}.plano-personal h3{display:none}
+.plano-person-row{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:12px;padding:13px 15px;margin:8px 0;border:1px solid #e0e7ef;border-radius:9px}.plano-person-row strong{color:#26364a;font-size:14px}.plano-person-area{color:#245b91;font-size:14px;font-weight:600}.estado-conectado,.estado-desconectado,.estado-sin-dispositivo{font-size:13px;font-weight:600;white-space:nowrap}.estado-conectado{color:#15803d}.estado-desconectado{color:#b45309}.estado-sin-dispositivo{color:#64748b}.plano-empty{color:#64748b;font-size:14px;padding:8px 0}
+@media(max-width:900px){.plano-body{grid-template-columns:1fr}}@media(max-width:600px){.plano-top input{width:100%}.plano-body{padding:10px}.plano-map{overflow-x:auto}.plano-map svg{min-width:560px}.plano-personal{padding:15px}.plano-person-row{grid-template-columns:1fr;gap:6px}}
+</style>
+
+<section class="plano-intro"><p></p></section>
+
+<section class="plano-app" aria-label="Plano interactivo del edificio">
+ <div class="plano-top"><div><h2>Plano del edificio</h2><p>Instituto Tecnológico Superior de Pánuco</p></div><input id="plano-q" type="search" placeholder="Buscar salón u oficina…" aria-label="Buscar espacio"></div>
+ <div class="plano-tabs" id="plano-tabs"></div>
+ <div class="plano-body"><div class="plano-map"><svg id="plano-svg" role="img" aria-label="Plano de distribución del edificio"></svg></div><aside><div class="plano-card" id="plano-info" aria-live="polite"><h3>Selecciona un espacio</h3><p>Toca cualquier salón u oficina para consultar su información.</p></div><div class="plano-legend" id="plano-legend"></div></aside></div>
+</section>
+
+<section class="plano-personal" id="personal-en-espacios">
+ <div id="personal-por-espacio" aria-live="polite">
+  <p class="plano-empty">Cargando información del personal...</p>
+ </div>
+</section>
+
+
+
+<script>
+(function(){
+"use strict";
+const FLOORS=[
+{name:"Primer piso",sub:"Planta baja",viewBox:"20 318 853 294",frame:[33,330,827,270],cy:465},
+{name:"Segundo piso",sub:"Planta alta",viewBox:"20 18 853 294",frame:[33,30,827,270],cy:153}
+];
+const CAT={
+of:["Oficinas","#fbd9e6","#c4527f"],sal:["Salones y lab. de ciencias","#fde0c4","#d9822b"],
+ban:["Baños","#fbf0b8","#c9a21a"],aca:["Áreas académicas","#d8efc8","#5aa535"],
+con:["Lab. de contador","#d5d8f7","#3b3fbf"],cc:["Centro de cómputo","#e1e2e5","#6a6a6a"]
+};
+const ROOMS=[
+{f:1,n:"Oficinas",c:"of",b:[37,35,261,87]},
+{f:1,n:"Recursos financieros",s:"Recursos|financieros",c:"of",b:[302,35,51,87],r:1,fs:11},
+{f:1,n:"Baños Mujeres",s:"Baños|Mujeres",c:"ban",b:[462,35,92,111]},
+{f:1,n:"Baños Hombres",s:"Baños|Hombres",c:"ban",b:[555,35,95,111]},
+{f:1,n:"Salón",c:"sal",b:[651,35,101,111]},{f:1,n:"Salón",c:"sal",b:[752,35,105,111]},
+{f:1,n:"Oficinas",c:"of",b:[809,148,48,35],fs:9,nd:1},
+{f:1,n:"Oficinas",c:"of",b:[37,184,88,111]},{f:1,n:"Oficinas",c:"of",b:[135,184,102,111]},
+{f:1,n:"Jefes de carrera",s:"Jefes de|carrera",c:"of",b:[244,184,99,111]},
+{f:1,n:"Sala de maestros",s:"Sala de|maestros",c:"aca",b:[345,184,121,111]},
+{f:1,n:"Salón",c:"sal",b:[468,184,104,111]},{f:1,n:"Salón",c:"sal",b:[575,184,173,111]},{f:1,n:"Salón",c:"sal",b:[753,184,104,111]},
+{f:0,n:"Laboratorio de sistemas",s:"Laboratorio|de sistemas",c:"aca",b:[37,334,130,110]},
+{f:0,n:"Oficina de sistemas",s:"Oficina de sistemas",c:"of",b:[169,334,52,110],r:1,fs:11},
+{f:0,n:"Salón 17",c:"aca",b:[223,334,130,110]},
+{f:0,n:"Consultorio",c:"of",b:[37,446,46,38],fs:8,nd:1},
+{f:0,n:"Salón A13",c:"aca",b:[37,486,130,110]},{f:0,n:"Salón A14",c:"aca",b:[169,486,130,110]},
+{f:0,n:"Oficinas",c:"of",b:[302,486,52,110],r:1},
+{f:0,n:"Baños Mujeres",s:"Baños|Mujeres",c:"ban",b:[456,334,91,110]},
+{f:0,n:"Baños Hombres",s:"Baños|Hombres",c:"ban",b:[548,334,93,110]},
+{f:0,n:"Laboratorio de ciencias",s:"Laboratorio de|ciencias",c:"sal",b:[643,334,213,110],fs:12},
+{f:0,n:"Oficinas",c:"of",b:[809,447,48,36],fs:9,nd:1},
+{f:0,n:"Laboratorio de contador",s:"Laboratorio de|contador",c:"con",b:[456,486,130,110],fs:12},
+{f:0,n:"Centro general de cómputo",s:"Centro general de|cómputo",c:"cc",b:[589,486,267,110],fs:12}
+];
+const NS="http://www.w3.org/2000/svg",svg=document.getElementById("plano-svg"),tabs=document.getElementById("plano-tabs"),legend=document.getElementById("plano-legend"),info=document.getElementById("plano-info");
+let floor=0,category=null,query="",groups=[],personalMapa=[];
+function norm(s){return String(s ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function normalizarEspacio(s){return norm(s).trim().replace(/\s+/g," ").toUpperCase()}
+function estaConectado(persona){return String(persona.estado_conexion || "").trim().toLowerCase() === "conectado"}
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);Object.keys(attrs||{}).forEach(k=>e.setAttribute(k,attrs[k]));(parent||svg).appendChild(e);return e}
+function showInfo(r){if(!r){info.innerHTML="<h3>Selecciona un espacio</h3><p>Toca cualquier salón u oficina para consultar su información.</p>";return}
+const c=CAT[r.c];info.innerHTML="<span class='plano-tag' style='background:"+c[1]+";color:"+c[2]+"'>"+c[0]+"</span><h3 style='margin-top:8px'>"+r.n+"</h3><p>"+FLOORS[r.f].name+" · "+FLOORS[r.f].sub+"</p>";}
+function filter(){groups.forEach(g=>{const r=g._room;g.classList.toggle("dimmed",!!((category&&r.c!==category)||(query&&!norm(r.n+" "+CAT[r.c][0]).includes(query))))})}
+function draw(){
+svg.innerHTML="";groups=[];showInfo(null);const F=FLOORS[floor];svg.setAttribute("viewBox",F.viewBox);
+el("rect",{x:F.frame[0],y:F.frame[1],width:F.frame[2],height:F.frame[3],rx:4,fill:"#fbfaf6",stroke:"#14284b","stroke-width":4});
+
+// Delimitación visual de la zona ING. SISTEMAS COMPUTACIONALES.
+// Comprende el laboratorio, oficina de sistemas, salón 17,
+// consultorio, salones A13 y A14, y oficinas del sector señalado.
+el("text",{class:"plano-corridor",x:405,y:F.cy+4}).textContent="PASILLO";
+ROOMS.filter(r=>r.f===floor).forEach(r=>{
+const b=r.b,x=b[0]+b[2]/2,y=b[1]+b[3]/2,lines=(r.s||r.n).split("|"),fs=r.fs||14,c=CAT[r.c];
+const g=el("g",{class:"plano-room",tabindex:0,role:"button","aria-label":r.n+", "+c[0]});g.style.setProperty("--f",c[1]);g.style.setProperty("--s",c[2]);g._room=r;
+el("rect",{class:"room-shape",x:b[0],y:b[1],width:b[2],height:b[3],rx:3},g);
+if(!r.nd){const doorY=y<F.cy?b[1]+b[3]:b[1];el("rect",{x:x-11,y:doorY-3,width:22,height:6,fill:"#fbfaf6"},g)}
+const t=el("text",{x:x,y:y-(lines.length-1)*fs*.55+fs*.35,"font-size":fs},g);
+lines.forEach((line,i)=>{const span=el("tspan",{x:x,dy:i?fs*1.1:0},t);span.textContent=line});
+if(r.r)t.setAttribute("transform","rotate(-90 "+x+" "+y+")");
+function select(){groups.forEach(item=>item.classList.remove("selected"));g.classList.add("selected");showInfo(r)}
+g.addEventListener("click",select);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select()}});
+groups.push(g);
+});filter();
+if(floor===0){
+ // El área se resalta según la detección de dispositivos registrados.
+ const personalZona = personalMapa.filter(p =>
+  normalizarEspacio(p.nombre_espacio) === "ING. SISTEMAS COMPUTACIONALES"
+ );
+ const conectadosZona = personalZona.filter(estaConectado).length;
+ const zonaActiva = conectadosZona > 0;
+
+ // Verde intenso cuando hay personal conectado; rojo cuando no hay ninguno.
+ const colorZona = zonaActiva ? "#16a34a" : "#dc2626";
+ const colorOscuro = zonaActiva ? "#166534" : "#991b1b";
+ const zona=el("g",{"pointer-events":"none"});
+
+ el("rect",{
+  x:31,y:328,width:328,height:274,rx:7,
+  fill:colorZona,"fill-opacity":zonaActiva ? "0.19" : "0.14",
+  stroke:colorZona,"stroke-width":zonaActiva ? 6 : 4,
+  "stroke-dasharray":zonaActiva ? "none" : "10 5"
+ },zona);
+
+ // Etiqueta visible del área y su estado.
+ el("rect",{
+  x:39,y:333,width:190,height:19,rx:5,
+  fill:colorOscuro
+ },zona);
+ const etiqueta=el("text",{
+  x:134,y:347,
+  "font-size":10,
+  "font-weight":700,
+  "text-anchor":"middle",
+  fill:"#ffffff"
+ },zona);
+ etiqueta.textContent=zonaActiva ? "ÁREA DE SISTEMAS · ACTIVA" : "ÁREA DE SISTEMAS · INACTIVA";
+
+ // Punto dinámico de ubicación de la zona.
+ const marcador = el("g",{
+  "pointer-events":"none",
+  "aria-label":"Punto de ubicación de Ingeniería en Sistemas"
+ },zona);
+
+ el("circle",{
+  cx:326,cy:374,r:22,
+  fill:colorZona,"fill-opacity":"0.24"
+ },marcador);
+ el("circle",{
+  cx:326,cy:374,r:14,
+  fill:colorZona,stroke:"#ffffff","stroke-width":4
+ },marcador);
+ el("circle",{
+  cx:326,cy:374,r:4,
+  fill:"#ffffff"
+ },marcador);
+
+ // Contador de personal conectado en la zona.
+ el("rect",{
+  x:278,y:398,width:96,height:23,rx:11,
+  fill:colorOscuro,stroke:"#ffffff","stroke-width":1.5
+ },marcador);
+ const contador = el("text",{
+  x:326,y:413,
+  "font-size":10,
+  "font-weight":700,
+  "text-anchor":"middle",
+  fill:"#ffffff"
+ },marcador);
+ contador.textContent=(zonaActiva ? "Activos: " : "Activos: ")+conectadosZona;
+}
+}
+FLOORS.forEach((f,i)=>{const b=document.createElement("button");b.type="button";b.innerHTML="<b>"+f.name+"</b>"+f.sub;b.setAttribute("aria-pressed",i===0?"true":"false");b.onclick=()=>{floor=i;Array.from(tabs.children).forEach((x,j)=>x.setAttribute("aria-pressed",j===i?"true":"false"));draw()};tabs.appendChild(b)});
+Object.keys(CAT).forEach(k=>{const b=document.createElement("button"),c=CAT[k];b.type="button";b.className="plano-chip";b.setAttribute("aria-pressed","false");const sw=document.createElement("i");sw.style.background=c[1];sw.style.borderColor=c[2];b.appendChild(sw);b.appendChild(document.createTextNode(c[0]));b.onclick=()=>{category=category===k?null:k;Array.from(legend.children).forEach(x=>x.setAttribute("aria-pressed",x===b&&category?"true":"false"));filter()};legend.appendChild(b)});
+document.getElementById("plano-q").addEventListener("input",e=>{query=norm(e.target.value.trim());filter()});
+
+async function cargarPersonalPorEspacio(){
+ const contenedor=document.getElementById("personal-por-espacio");
+ try{
+  const respuesta=await fetch("/ubicaciones/mapa?actualizacion="+Date.now(),{
+   method:"GET",
+   cache:"no-store",
+   headers:{"Accept":"application/json"}
+  });
+  if(!respuesta.ok) throw new Error("No fue posible consultar las ubicaciones. HTTP "+respuesta.status);
+  const datos=await respuesta.json();
+  const personal=Array.isArray(datos.personal)?datos.personal:[];
+  personalMapa=personal;
+
+  // El color se recalcula cada vez que llega una respuesta nueva del servidor.
+  draw();
+
+  const personasDeSistemas=personal.filter(p =>
+   normalizarEspacio(p.nombre_espacio) === "ING. SISTEMAS COMPUTACIONALES"
+  );
+  console.info("[Localizador ITSP] Estado recibido:", {
+   hora: new Date().toLocaleTimeString(),
+   personas: personasDeSistemas.map(p => ({
+    nombre:p.nombre_personal,
+    estado:p.estado_conexion,
+    area:p.nombre_espacio
+   })),
+   conectados:personasDeSistemas.filter(estaConectado).length
+  });
+  contenedor.innerHTML="";
+
+  if(personal.length===0){
+   contenedor.innerHTML="<p class='plano-empty'>No hay ubicaciones registradas.</p>";
+   return;
+  }
+
+  const espacios=new Map();
+  personal.forEach(persona=>{
+   const nombreEspacio=persona.nombre_espacio||"Espacio sin asignar";
+   if(!espacios.has(nombreEspacio)) espacios.set(nombreEspacio,[]);
+   espacios.get(nombreEspacio).push(persona);
+  });
+
+  personal.forEach(persona=>{
+   const fila=document.createElement("div");
+   fila.className="plano-person-row";
+
+   const nombre=document.createElement("strong");
+   nombre.textContent=persona.nombre_personal||"Personal sin nombre";
+
+   const area=document.createElement("span");
+   area.className="plano-person-area";
+   area.textContent="Área de "+(persona.nombre_espacio||"Espacio sin asignar");
+
+   const estado=document.createElement("span");
+   const conectado=estaConectado(persona);
+   estado.className=conectado?"estado-conectado":
+     (persona.estado_conexion==="desconectado"?"estado-desconectado":"estado-sin-dispositivo");
+   estado.textContent=conectado?"Conectado":
+     (persona.estado_conexion==="desconectado"?"Desconectado":"Sin dispositivo registrado");
+
+   fila.appendChild(nombre);
+   fila.appendChild(area);
+   fila.appendChild(estado);
+   contenedor.appendChild(fila);
+  });
+ }catch(error){
+  console.error("Error al cargar personal por espacio:",error);
+  contenedor.innerHTML="<p class='plano-empty'>No se pudo cargar la información. Verifica que Flask esté ejecutándose.</p>";
+ }
+}
+
+draw();
+cargarPersonalPorEspacio();
+setInterval(cargarPersonalPorEspacio,15000);
+})();
+</script>
+{% endblock %}

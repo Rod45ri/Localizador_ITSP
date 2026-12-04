@@ -1,0 +1,1810 @@
+/* =====================================
+   ESTILOS GENERALES DEL SISTEMA ITSP
+===================================== */
+
+:root {
+    --azul-principal: #15345f;
+    --azul-oscuro: #102747;
+    --azul-secundario: #245a9c;
+    --azul-claro: #eaf2fc;
+    --blanco: #ffffff;
+    --gris-fondo: #f4f7fc;
+    --gris-texto: #53647a;
+    --borde: #cbd9ed;
+    --sombra: 0 4px 15px rgba(16, 39, 71, 0.12);
+
+    --azul-institucional: #15345f;
+    --texto: #26364a;
+    --texto-secundario: #64748b;
+    --borde-suave: #dce4ee;
+    --rojo: #c83b46;
+    --verde: #258451;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--gris-fondo);
+    color: var(--azul-oscuro);
+    min-height: 100vh;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* =====================================
+   INICIO DE SESIÓN
+===================================== */
+
+.login-container {
+    display: flex;
+    width: 100%;
+    max-width: 1100px;
+    min-height: 600px;
+    margin: 35px auto;
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--sombra);
+}
+
+.login-institucional {
+    width: 43%;
+    background:
+        linear-gradient(rgba(16, 39, 71, 0.55), rgba(16, 39, 71, 0.75)),
+        url("../img/fachada_itsp.png") center / cover no-repeat;
+    color: var(--blanco);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 45px 25px;
+    text-align: center;
+}
+
+.logo-institucional {
+    width: 95px;
+    height: 95px;
+    object-fit: contain;
+    background-color: var(--blanco);
+    border-radius: 50%;
+    padding: 7px;
+}
+
+.login-institucional h1 {
+    font-size: 30px;
+    margin-top: 12px;
+}
+
+.login-institucional p {
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+.login-formulario {
+    width: 57%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 45px;
+}
+
+.login-contenido {
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-icono {
+    font-size: 48px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.login-formulario h2 {
+    font-size: 27px;
+    text-align: center;
+    margin-bottom: 12px;
+    color: var(--azul-oscuro);
+}
+
+.login-descripcion {
+    text-align: center;
+    color: var(--gris-texto);
+    margin-bottom: 28px;
+    line-height: 1.5;
+}
+
+.campo-login {
+    margin-bottom: 16px;
+}
+
+.campo-login input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.campo-login input:focus {
+    border-color: var(--azul-secundario);
+}
+
+.btn-login {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--azul-principal);
+    color: var(--blanco);
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 5px;
+    transition: background-color 0.2s;
+}
+
+.btn-login:hover {
+    background-color: var(--azul-secundario);
+}
+
+.login-footer {
+    width: 100%;
+    margin-top: 30px;
+    padding-top: 18px;
+    border-top: 1px solid var(--borde);
+    text-align: center;
+    color: var(--gris-texto);
+    font-size: 12px;
+}
+
+/* =====================================
+   ESTRUCTURA GENERAL DE LOS PANELES
+===================================== */
+
+.contenedor-panel {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f4f6f9;
+}
+
+.menu-lateral {
+    width: 250px;
+    min-height: 100vh;
+    padding: 25px 18px;
+    background-color: #102b4e;
+    color: white;
+    flex-shrink: 0;
+}
+
+.marca-panel {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.marca-panel img {
+    width: 85px;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.marca-panel h2 {
+    font-size: 18px;
+    color: white;
+}
+
+.navegacion-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.enlace-menu {
+    display: block;
+    padding: 13px 15px;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.enlace-menu:hover,
+.enlace-menu.activo {
+    background-color: #245b91;
+}
+
+.area-principal {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.barra-superior {
+    min-height: 80px;
+    padding: 18px 30px;
+    background-color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.barra-superior h1 {
+    font-size: 22px;
+    color: #102b4e;
+}
+
+.datos-usuario {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.datos-usuario a {
+    color: #245b91;
+    text-decoration: none;
+}
+
+.contenido-panel {
+    flex: 1;
+    width: 100%;
+    padding: 30px;
+}
+
+.bienvenida-panel,
+.busqueda-personal,
+.resultados-personal {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 22px;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.bienvenida-panel h2,
+.busqueda-personal h2,
+.resultados-personal h2 {
+    color: #102b4e;
+    margin-bottom: 12px;
+}
+
+.bienvenida-panel p,
+.resultados-personal p {
+    color: var(--gris-texto);
+    line-height: 1.6;
+}
+
+/* =====================================
+   BÚSQUEDA DE PERSONAL
+===================================== */
+
+#formulario-busqueda,
+.busqueda-personal form {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+#formulario-busqueda input,
+.busqueda-personal input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+#formulario-busqueda .btn-login {
+    width: auto;
+    min-width: 120px;
+    margin-top: 0;
+}
+
+.busqueda-personal button {
+    cursor: pointer;
+}
+
+/* =====================================
+   ESTADOS DE CONEXIÓN
+===================================== */
+
+.estado-conectado,
+.estado-desconectado,
+.estado-sin-dispositivo {
+    display: inline-block;
+    width: fit-content;
+    padding: 6px 12px;
+    margin: 8px 0;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.estado-conectado {
+    color: #176b3a;
+    background-color: #e1f5e8;
+}
+
+.estado-desconectado {
+    color: #a12626;
+    background-color: #fde8e8;
+}
+
+.estado-sin-dispositivo {
+    color: #626b75;
+    background-color: #edf0f3;
+}
+
+/* =====================================
+   MAPA INSTITUCIONAL ITSP
+===================================== */
+
+.bienvenida-panel {
+    margin-bottom: 24px;
+}
+
+.bienvenida-panel h2 {
+    color: var(--azul-institucional);
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.bienvenida-panel p {
+    color: var(--texto-secundario);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* TARJETA DEL MAPA */
+
+.mapa-institucional {
+    width: 100%;
+    margin: 20px 0;
+    padding: 24px;
+    background: var(--blanco);
+    border: 1px solid var(--borde-suave);
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(21, 52, 95, 0.06);
+}
+
+/* ENCABEZADO DEL MAPA */
+
+.encabezado-mapa {
+    border-bottom: 1px solid var(--borde-suave);
+    padding-bottom: 17px;
+    margin-bottom: 20px;
+}
+
+.encabezado-mapa h2 {
+    color: var(--azul-institucional);
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 7px;
+}
+
+.encabezado-mapa p {
+    color: var(--texto-secundario);
+    font-size: 14px;
+    margin: 0;
+}
+
+/* MENSAJE INFORMATIVO */
+
+#info,
+#info-croquis {
+    background: var(--azul-claro);
+    color: var(--azul-institucional);
+    border-left: 4px solid var(--azul-secundario);
+    border-radius: 8px;
+    padding: 13px 16px;
+    min-height: 45px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+/* CONTENEDOR DEL CROQUIS */
+
+.contenedor-svg {
+    width: 100%;
+    overflow: auto;
+    background: #f7f9fc;
+    border: 1px solid var(--borde-suave);
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.plano-campus,
+.contenedor-svg svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-width: 650px;
+    border-radius: 8px;
+}
+
+/* =====================================
+   PRESENTACIÓN VISUAL DEL SVG
+   NO MODIFICA COORDENADAS
+===================================== */
+
+.contenedor-svg svg .land {
+    fill: #e9eef4;
+    stroke: #aebdce;
+    stroke-width: 2;
+}
+
+.contenedor-svg svg .r {
+    fill: #dce6f1;
+    stroke: #526b88;
+    stroke-width: 2;
+    cursor: pointer;
+    transition: fill 0.2s ease, stroke 0.2s ease;
+}
+
+.contenedor-svg svg .r:hover,
+.contenedor-svg svg .r.on {
+    fill: #f6df9c;
+    stroke: #b58b2c;
+}
+
+.contenedor-svg svg .hall {
+    fill: #f8fafc;
+    stroke: #c4cfdd;
+    stroke-width: 1;
+}
+
+.contenedor-svg svg .nurse {
+    fill: #b9d8f5;
+}
+
+.contenedor-svg svg .zone {
+    fill: rgba(200, 59, 70, 0.07);
+    stroke: var(--rojo);
+    stroke-width: 3;
+    pointer-events: none;
+}
+
+.contenedor-svg svg .acc {
+    fill: none;
+    stroke: #8b9caf;
+    stroke-width: 2;
+}
+
+.contenedor-svg svg text {
+    fill: #243b56;
+    font-family: Arial, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    font-size: 15px;
+}
+
+.contenedor-svg svg .big {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* NOTA DEL MAPA */
+
+.nota-mapa {
+    color: var(--texto-secundario);
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 16px;
+}
+
+/* =====================================
+   PERSONAL POR DEPARTAMENTO
+===================================== */
+
+.resultados-personal {
+    background: var(--blanco);
+    border: 1px solid var(--borde-suave);
+    border-radius: 16px;
+    padding: 24px;
+    margin-top: 24px;
+    box-shadow: 0 5px 20px rgba(21, 52, 95, 0.05);
+}
+
+.resultados-personal h2 {
+    color: var(--azul-institucional);
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.resultados-personal h3 {
+    color: var(--azul-secundario);
+    font-size: 16px;
+    border-bottom: 1px solid var(--borde-suave);
+    padding-bottom: 9px;
+    margin-top: 22px;
+}
+
+/* TARJETAS DE PERSONAL */
+
+.persona-mapa {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 14px 16px;
+    border: 1px solid var(--borde-suave);
+    border-radius: 9px;
+    margin: 9px 0;
+    background: #ffffff;
+    transition: box-shadow 0.2s ease;
+}
+
+.persona-mapa:hover {
+    box-shadow: 0 3px 10px rgba(21, 52, 95, 0.08);
+}
+
+.persona-mapa strong {
+    color: var(--texto);
+    font-size: 14px;
+}
+
+/* =====================================
+   PIE DE PANEL
+===================================== */
+
+.contenedor-panel .login-footer {
+    margin-top: auto;
+    padding: 18px;
+    text-align: center;
+}
+
+/* =====================================
+   DISEÑO RESPONSIVO
+===================================== */
+
+@media (max-width: 768px) {
+
+    .login-container {
+        flex-direction: column;
+        margin: 15px auto;
+        width: 94%;
+    }
+
+    .login-institucional,
+    .login-formulario {
+        width: 100%;
+    }
+
+    .login-institucional {
+        min-height: 230px;
+        padding: 25px;
+    }
+
+    .login-institucional h1 {
+        font-size: 24px;
+    }
+
+    .login-formulario {
+        padding: 30px 22px;
+    }
+
+    .contenedor-panel {
+        flex-direction: column;
+    }
+
+    .menu-lateral {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .marca-panel {
+        margin-bottom: 20px;
+    }
+
+    .navegacion-panel {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .barra-superior {
+        flex-wrap: wrap;
+        padding: 18px;
+    }
+
+    .contenido-panel {
+        padding: 18px;
+    }
+
+    #formulario-busqueda,
+    .busqueda-personal form {
+        flex-direction: column;
+    }
+
+    #formulario-busqueda .btn-login {
+        width: 100%;
+    }
+
+    .mapa-institucional,
+    .resultados-personal {
+        padding: 15px;
+    }
+
+    .encabezado-mapa h2 {
+        font-size: 19px;
+    }
+
+    .contenedor-svg {
+        padding: 6px;
+    }
+
+    .persona-mapa {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .encabezado-panel {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+}
+
+/* =====================================
+   ACABADO PROFESIONAL DEL MAPA ITSP
+===================================== */
+
+/* Área de trabajo */
+.mapa-institucional {
+    padding: 28px;
+    border: 1px solid #dce4ee;
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(16, 43, 78, 0.07);
+}
+
+/* Encabezado */
+.encabezado-mapa h2 {
+    font-size: 23px;
+    letter-spacing: -0.4px;
+}
+
+.encabezado-mapa p {
+    font-size: 14px;
+    color: #718096;
+}
+
+/* Marco del mapa */
+.contenedor-svg {
+    background: #f8fafc;
+    border: 1px solid #d7e0eb;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: inset 0 1px 4px rgba(16, 43, 78, 0.04);
+}
+
+/* Espacios del croquis */
+.contenedor-svg svg .r {
+    fill: #dce6f1;
+    stroke: #60758e;
+    stroke-width: 2;
+    transition: fill .2s, stroke .2s;
+}
+
+.contenedor-svg svg .r:hover {
+    fill: #f5e5b9;
+    stroke: #b38b36;
+}
+
+/* Pasillos */
+.contenedor-svg svg .hall {
+    fill: #f8fafc;
+    stroke: #cbd5e1;
+}
+
+/* Enfermería */
+.contenedor-svg svg .nurse {
+    fill: #bfdbfe;
+    stroke: #4c83c3;
+}
+
+/* Área de Ingeniería en Sistemas */
+.contenedor-svg svg .zone {
+    fill: rgba(200, 59, 70, 0.06);
+    stroke: #c83b46;
+    stroke-width: 3;
+}
+
+/* Etiquetas */
+.contenedor-svg svg text {
+    fill: #203750;
+    font-family: Arial, sans-serif;
+}
+
+/* Panel informativo */
+#info,
+#info-croquis {
+    background: #edf4fc;
+    border: 1px solid #d5e4f5;
+    border-left: 4px solid #245b91;
+    border-radius: 9px;
+    padding: 14px 18px;
+    color: #15345f;
+    font-size: 14px;
+}
+
+/* Listado de personal */
+.persona-mapa {
+    padding: 16px 18px;
+    border: 1px solid #e0e7ef;
+    border-radius: 10px;
+    background: #ffffff;
+    transition: box-shadow .2s, border-color .2s;
+}
+
+.persona-mapa:hover {
+    border-color: #a9c5e5;
+    box-shadow: 0 4px 12px rgba(21, 52, 95, .07);
+}
+
+/* Pantallas pequeñas */
+@media (max-width: 768px) {
+    .mapa-institucional {
+        padding: 14px;
+    }
+
+    .contenedor-svg {
+        padding: 6px;
+    }
+}
+
+/* =====================================
+   SIMBOLOGÍA PROFESIONAL DEL MAPA ITSP
+===================================== */
+
+.simbolologia-mapa {
+    margin-top: 20px;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #dce4ee;
+    border-radius: 12px;
+}
+
+.titulo-simbologia {
+    margin-bottom: 17px;
+}
+
+.titulo-simbologia h3 {
+    color: #15345f;
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.titulo-simbologia p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.elementos-simbologia {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.elemento-simbologia {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.muestra-simbolo {
+    width: 27px;
+    height: 23px;
+    flex-shrink: 0;
+    display: inline-block;
+    border-radius: 5px;
+    border: 1px solid #60758e;
+}
+
+.simbolo-edificio {
+    background: #dce6f1;
+}
+
+.simbolo-pasillo {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+.simbolo-enfermeria {
+    background: #bfdbfe;
+    border-color: #4c83c3;
+}
+
+.simbolo-isc {
+    background: rgba(200, 59, 70, 0.08);
+    border: 2px solid #c83b46;
+}
+
+.simbolo-estacionamiento {
+    background: #c9cbd0;
+    border-color: #687789;
+}
+
+.muestra-acceso {
+    width: 27px;
+    height: 4px;
+    flex-shrink: 0;
+    background: #8b9caf;
+    border-radius: 5px;
+}
+
+@media (max-width: 850px) {
+    .elementos-simbologia {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .elementos-simbologia {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =====================================
+   RESULTADOS DE BÚSQUEDA DE PERSONAL
+===================================== */
+
+.resultado-personal {
+    background: #ffffff;
+    border: 1px solid #dce4ee;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 15px 0;
+    box-shadow: 0 3px 12px rgba(21, 52, 95, 0.05);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.resultado-personal:hover {
+    border-color: #a9c5e5;
+    box-shadow: 0 5px 15px rgba(21, 52, 95, 0.09);
+}
+
+.resultado-personal h3 {
+    color: #15345f;
+    font-size: 18px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e0e7ef;
+}
+
+.resultado-personal p {
+    color: #53647a;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 7px 0;
+}
+
+/* Mensajes de búsqueda */
+
+#lista-resultados > p {
+    color: #64748b;
+    padding: 12px 0;
+    line-height: 1.6;
+}
+
+/* Formulario de búsqueda */
+
+#formulario-busqueda {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#formulario-busqueda button {
+    width: auto;
+    min-width: 120px;
+    padding: 14px 20px;
+}
+
+#formulario-busqueda #btn-limpiar {
+    background: #64748b;
+}
+
+#formulario-busqueda #btn-limpiar:hover {
+    background: #475569;
+}
+
+/* Adaptación a dispositivos móviles */
+
+@media (max-width: 768px) {
+    #formulario-busqueda {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #formulario-busqueda button {
+        width: 100%;
+    }
+
+    .resultado-personal {
+        padding: 16px;
+    }
+}
+
+/* MAPA EN BÚSQUEDA DE PERSONAL */
+
+.mapa-busqueda {
+    width: 100%;
+    margin-top: 24px;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #dce4ee;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(21, 52, 95, 0.06);
+}
+
+.mapa-busqueda[hidden] {
+    display: none;
+}
+
+.mapa-busqueda .encabezado-mapa {
+    margin-bottom: 18px;
+}
+
+.mapa-busqueda .encabezado-mapa h2 {
+    color: #15345f;
+    margin-bottom: 7px;
+}
+
+.mapa-busqueda .encabezado-mapa p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+#mapa-persona {
+    min-height: 200px;
+}
+
+
+/* =====================================
+   PERFIL DEL USUARIO
+===================================== */
+
+.perfil-contenedor {
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #dce4ee;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(21, 52, 95, 0.06);
+}
+
+.perfil-encabezado {
+    margin-bottom: 25px;
+}
+
+.perfil-encabezado h2 {
+    color: #15345f;
+    margin-bottom: 8px;
+}
+
+.perfil-encabezado p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+#formulario-perfil,
+#formulario-contrasena {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#formulario-perfil h3,
+#formulario-contrasena h3 {
+    color: #15345f;
+    margin: 12px 0;
+    font-size: 19px;
+}
+
+#formulario-perfil label,
+#formulario-contrasena label {
+    color: #334155;
+    font-weight: 600;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+#formulario-perfil input,
+#formulario-contrasena input {
+    width: 100%;
+    max-width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+    background: #ffffff;
+}
+
+#formulario-perfil input:disabled {
+    background: #f1f5f9;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+#formulario-perfil input:focus,
+#formulario-contrasena input:focus {
+    outline: none;
+    border-color: #15345f;
+    box-shadow: 0 0 0 3px rgba(21, 52, 95, 0.10);
+}
+
+#formulario-perfil button,
+#formulario-contrasena button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #15345f;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#formulario-perfil button:hover,
+#formulario-contrasena button:hover {
+    background: #204879;
+}
+
+.perfil-contenedor hr {
+    border: 0;
+    border-top: 1px solid #e2e8f0;
+    margin: 30px 0;
+}
+
+#mensaje-perfil {
+    margin-bottom: 15px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .perfil-contenedor {
+        padding: 18px;
+    }
+}
+
+/* SELECTOR DE CARRERA EN EL PERFIL */
+#carrera {
+    width: 100%;
+    padding: 14px 18px;
+    margin-top: 5px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background-color: #ffffff;
+    color: #1e293b;
+    font-size: 16px;
+    font-family: inherit;
+    outline: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Cuando el usuario selecciona el campo */
+#carrera:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Opciones de la lista */
+#carrera option {
+    padding: 10px;
+    background-color: #ffffff;
+    color: #1e293b;
+}
+
+/* =====================================
+   PÁGINA PRINCIPAL - LOCALIZADOR ITSP
+===================================== */
+
+body.pagina-inicio {
+    min-height: 100vh;
+    width: 100%;
+    margin: 0;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    background:
+        linear-gradient(rgba(5, 20, 48, .58), rgba(5, 20, 48, .76)),
+        url("/static/img/fachada_itsp.png") center center / cover no-repeat fixed;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Encabezado y navegación superior */
+.encabezado-inicio {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 20px 7%;
+    background: rgba(7, 25, 52, .35);
+    border-bottom: 1px solid rgba(255, 255, 255, .15);
+}
+
+.identidad-inicio {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.identidad-inicio img {
+    width: 66px;
+    height: 66px;
+    object-fit: contain;
+    padding: 5px;
+    border-radius: 50%;
+    background: #ffffff;
+}
+
+.identidad-inicio h2 {
+    color: #ffffff;
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.identidad-inicio p {
+    color: rgba(255, 255, 255, .82);
+    font-size: 13px;
+}
+
+.menu-inicio {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 32px;
+}
+
+.menu-inicio a {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    transition: color .2s ease, background .2s ease;
+}
+
+.menu-inicio a:hover {
+    color: #b9d9ff;
+}
+
+.menu-inicio a:last-child {
+    padding: 12px 24px;
+    border-radius: 28px;
+    background: #ffffff;
+    color: #173b67;
+}
+
+.menu-inicio a:last-child:hover {
+    background: #e4efff;
+    color: #102747;
+}
+
+/* Contenido central */
+.contenido-inicio {
+    width: 100%;
+    max-width: 1100px;
+    flex: 1;
+    margin: 0 auto;
+    padding: 65px 28px 55px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.presentacion-inicio {
+    max-width: 780px;
+    margin-bottom: 42px;
+}
+
+.etiqueta-inicio {
+    display: inline-block;
+    margin-bottom: 17px;
+    padding: 8px 16px;
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, .10);
+    color: #e5efff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.presentacion-inicio h1 {
+    color: #ffffff;
+    font-size: clamp(38px, 6vw, 62px);
+    line-height: 1.08;
+    letter-spacing: 1px;
+    margin-bottom: 17px;
+    text-shadow: 0 3px 15px rgba(0, 0, 0, .28);
+}
+
+.presentacion-inicio h2 {
+    color: #ffffff;
+    font-size: clamp(18px, 2.5vw, 25px);
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 14px;
+}
+
+.presentacion-inicio p {
+    max-width: 700px;
+    margin: 0 auto;
+    color: rgba(255, 255, 255, .88);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Tarjetas transparentes de acceso, sin emojis */
+.accesos-inicio {
+    width: 100%;
+    max-width: 850px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.tarjeta-inicio {
+    min-height: 155px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, .28);
+    border-radius: 12px;
+    background: rgba(12, 35, 68, .48);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #ffffff;
+    text-decoration: none;
+    text-align: left;
+    transition: background .3s ease, border-color .3s ease,
+                transform .3s ease, box-shadow .3s ease;
+}
+
+.tarjeta-inicio:hover {
+    background: rgba(24, 67, 112, .72);
+    border-color: rgba(255, 255, 255, .65);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .20);
+}
+
+.tarjeta-inicio:focus-visible {
+    outline: 3px solid #9cc7ff;
+    outline-offset: 4px;
+}
+
+.texto-tarjeta-inicio {
+    flex: 1;
+}
+
+.texto-tarjeta-inicio h3 {
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.texto-tarjeta-inicio p {
+    color: rgba(255, 255, 255, .84);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.flecha-inicio {
+    flex: 0 0 auto;
+    color: #ffffff;
+    font-size: 28px;
+    transition: transform .3s ease;
+}
+
+.tarjeta-inicio:hover .flecha-inicio {
+    transform: translateX(6px);
+}
+
+/* Pie de página */
+.pie-inicio {
+    width: 100%;
+    padding: 18px 20px;
+    background: rgba(7, 25, 52, .48);
+    color: rgba(255, 255, 255, .78);
+    text-align: center;
+    font-size: 12px;
+}
+
+/* Adaptación a tabletas y móviles */
+@media (max-width: 700px) {
+    .encabezado-inicio {
+        flex-direction: column;
+        gap: 20px;
+        padding: 18px 20px;
+    }
+
+    .identidad-inicio img {
+        width: 55px;
+        height: 55px;
+    }
+
+    .identidad-inicio h2 {
+        font-size: 17px;
+    }
+
+    .menu-inicio {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .contenido-inicio {
+        padding: 48px 20px;
+    }
+
+    .presentacion-inicio {
+        margin-bottom: 30px;
+    }
+
+    .accesos-inicio {
+        max-width: 450px;
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .tarjeta-inicio {
+        min-height: 125px;
+        padding: 23px;
+    }
+}
+
+@media (max-width: 420px) {
+    .identidad-inicio {
+        gap: 10px;
+    }
+
+    .identidad-inicio img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .identidad-inicio h2 {
+        font-size: 15px;
+    }
+
+    .identidad-inicio p {
+        font-size: 11px;
+    }
+
+    .menu-inicio {
+        gap: 14px;
+    }
+
+    .menu-inicio a {
+        font-size: 13px;
+    }
+
+    .presentacion-inicio h1 {
+        font-size: 36px;
+    }
+
+    .presentacion-inicio p {
+        font-size: 14px;
+    }
+
+    .tarjeta-inicio {
+        gap: 12px;
+        padding: 19px;
+    }
+
+    .texto-tarjeta-inicio h3 {
+        font-size: 18px;
+    }
+}
+
+/* Navegación y ajustes responsive compartidos */
+.boton-menu-movil,
+.fondo-menu-movil {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    html,
+    body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .contenedor-panel {
+        min-height: 100vh;
+    }
+
+    .menu-lateral {
+        position: fixed;
+        z-index: 1200;
+        inset: 0 auto 0 0;
+        width: min(310px, 86vw);
+        min-height: 100vh;
+        overflow-y: auto;
+        box-shadow: 8px 0 28px rgba(8, 24, 44, .22);
+        transform: translateX(-105%);
+        transition: transform .28s ease;
+    }
+
+    .menu-movil-abierto .menu-lateral {
+        transform: translateX(0);
+    }
+
+    .barra-superior {
+        min-height: 72px;
+        padding: 14px 20px;
+        justify-content: flex-start;
+    }
+
+    .barra-superior > div:first-of-type {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .barra-superior h1 {
+        font-size: clamp(18px, 3vw, 22px);
+    }
+
+    .boton-menu-movil {
+        display: inline-flex;
+        width: 46px;
+        height: 46px;
+        flex: 0 0 46px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(255,255,255,.35);
+        border-radius: 9px;
+        background: #15345f;
+        color: #fff;
+        font-size: 25px;
+        line-height: 1;
+        box-shadow: 0 2px 7px rgba(16,39,71,.16);
+    }
+
+    .boton-menu-movil:focus-visible {
+        outline: 3px solid #8dbcf2;
+        outline-offset: 2px;
+    }
+
+    .boton-menu-panel {
+        margin-right: 4px;
+    }
+
+    .fondo-menu-movil {
+        display: block;
+        position: fixed;
+        z-index: 1100;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border: 0;
+        background: rgba(8, 20, 37, .48);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity .28s ease, visibility .28s ease;
+    }
+
+    .menu-movil-abierto .fondo-menu-movil {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .navegacion-panel {
+        gap: 7px;
+    }
+
+    .enlace-menu {
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+    }
+
+    .contenido-panel {
+        padding: 24px;
+    }
+
+    .perfil-contenedor {
+        padding: 24px;
+    }
+
+    .plano-app,
+    .plano-personal,
+    .mapa-institucional,
+    .mapa-busqueda,
+    .resultados-personal,
+    .busqueda-personal,
+    .bienvenida-panel {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .plano-body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .pagina-inicio .encabezado-inicio {
+        position: relative;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 18px;
+    }
+
+    .pagina-inicio .identidad-inicio {
+        min-width: 0;
+        flex: 1;
+        gap: 12px;
+    }
+
+    .pagina-inicio .identidad-inicio img {
+        width: 50px;
+        height: 50px;
+        flex: 0 0 50px;
+    }
+
+    .pagina-inicio .identidad-inicio h2 {
+        font-size: clamp(14px, 3.5vw, 17px);
+    }
+
+    .pagina-inicio .identidad-inicio p {
+        font-size: clamp(10px, 2.7vw, 12px);
+    }
+
+    .pagina-inicio .boton-menu-movil {
+        position: relative;
+        z-index: 1301;
+        border-color: rgba(255,255,255,.5);
+        background: rgba(255,255,255,.14);
+        box-shadow: none;
+    }
+
+    .pagina-inicio .menu-inicio {
+        position: absolute;
+        z-index: 1301;
+        top: calc(100% - 2px);
+        left: 0;
+        right: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 0 18px;
+        max-height: 0;
+        overflow: hidden;
+        background: #102747;
+        opacity: 0;
+        visibility: hidden;
+        transition: max-height .28s ease, opacity .2s ease, padding .28s ease, visibility .28s ease;
+    }
+
+    .menu-movil-abierto.pagina-inicio .menu-inicio {
+        max-height: 240px;
+        padding: 10px 18px 16px;
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .pagina-inicio .menu-inicio a,
+    .pagina-inicio .menu-inicio a:last-child {
+        display: flex;
+        align-items: center;
+        min-height: 48px;
+        padding: 10px 13px;
+        border-radius: 8px;
+        background: transparent;
+        color: #fff;
+        font-size: 16px;
+    }
+
+    .pagina-inicio .menu-inicio a:last-child {
+        background: rgba(255,255,255,.12);
+    }
+
+    .pagina-inicio .fondo-menu-movil {
+        z-index: 1250;
+    }
+
+    .contenido-inicio {
+        padding: 42px 18px;
+    }
+
+    .presentacion-inicio h1 {
+        font-size: clamp(34px, 9vw, 48px);
+        overflow-wrap: anywhere;
+    }
+
+    .contenido-panel {
+        padding: 18px;
+    }
+
+    .barra-superior {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 12px 14px;
+    }
+
+    .datos-usuario {
+        margin-left: auto;
+        gap: 8px 12px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        font-size: 13px;
+    }
+
+    .bienvenida-panel,
+    .busqueda-personal,
+    .resultados-personal,
+    .mapa-institucional,
+    .mapa-busqueda,
+    .perfil-contenedor,
+    .plano-personal {
+        padding: 16px;
+    }
+
+    #formulario-busqueda,
+    .busqueda-personal form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #formulario-busqueda .btn-login,
+    .busqueda-personal form button,
+    #formulario-perfil button,
+    #formulario-contrasena button {
+        width: 100%;
+        min-height: 48px;
+    }
+
+    #formulario-perfil input,
+    #formulario-perfil select,
+    #formulario-contrasena input,
+    #formulario-busqueda input {
+        width: 100%;
+        min-width: 0;
+        min-height: 46px;
+    }
+
+    .plano-top {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .plano-top > * {
+        min-width: 0;
+    }
+
+    .plano-tabs {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .plano-tabs button,
+    .plano-chip {
+        min-height: 44px;
+    }
+
+    .elementos-simbologia {
+        grid-template-columns: 1fr;
+    }
+
+    .pie-inicio {
+        padding: 16px 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .pagina-inicio .encabezado-inicio {
+        padding: 12px;
+    }
+
+    .pagina-inicio .identidad-inicio img {
+        width: 44px;
+        height: 44px;
+        flex-basis: 44px;
+    }
+
+    .pagina-inicio .identidad-inicio p {
+        line-height: 1.3;
+    }
+
+    .barra-superior h1 {
+        font-size: 17px;
+    }
+
+    .datos-usuario {
+        width: 100%;
+        margin-left: 58px;
+        justify-content: flex-start;
+    }
+
+    .contenido-panel {
+        padding: 12px;
+    }
+
+    .login-container {
+        width: calc(100% - 24px);
+        margin: 12px auto;
+        border-radius: 10px;
+    }
+
+    .login-institucional {
+        padding: 25px 16px;
+    }
+
+    .login-formulario {
+        padding: 26px 18px;
+    }
+
+    .contenedor-svg {
+        max-width: 100%;
+        overflow: auto;
+    }
+
+    .plano-map {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-lateral,
+    .fondo-menu-movil,
+    .pagina-inicio .menu-inicio {
+        transition-duration: .01ms;
+    }
+}
