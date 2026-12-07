@@ -257,11 +257,13 @@ def buscar_personal_por_nombre(nombre):
         ON p.id_personal = u.id_personal
     LEFT JOIN espacios e
         ON u.id_espacio = e.id_espacio
-    WHERE p.nombre LIKE %s
+    WHERE CONVERT(TRIM(p.nombre) USING utf8mb4) COLLATE utf8mb4_unicode_ci
+        LIKE CONVERT(%s USING utf8mb4) COLLATE utf8mb4_unicode_ci
     ORDER BY p.nombre
 """
 
-        cursor.execute(consulta, (f"%{nombre}%",))
+        nombre_busqueda = " ".join(nombre.split())
+        cursor.execute(consulta, (f"%{nombre_busqueda}%",))
 
         return cursor.fetchall()
 

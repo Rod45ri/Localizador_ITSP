@@ -6,8 +6,7 @@ from backend.repositories.personal_repository import (
     registrar_personal,
     consultar_personal,
     consultar_personal_por_id,
-    actualizar_personal,
-    buscar_personal_por_nombre
+    actualizar_personal
 )
 
 
